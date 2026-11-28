@@ -119,11 +119,11 @@ const schema = {
 
     <script is:inline>
       (function () {
+        document.documentElement.classList.add('js');
         const stored = (() => {
           try { return localStorage.getItem('theme'); } catch { return null; }
         })();
-        const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-        const theme = stored || (prefersLight ? 'light' : 'dark');
+        const theme = stored || 'dark';
         document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>

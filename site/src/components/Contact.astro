@@ -5,6 +5,14 @@ import Icon from './Icon.astro';
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const t = getTranslations(locale);
 const contact = t.contact.info;
+
+const channels = [
+  { icon: 'Mail', label: contact.email, href: `mailto:${contact.email}`, ltr: true },
+  { icon: 'MessageCircle', label: 'WhatsApp', href: contact.whatsapp },
+  { icon: 'Phone', label: contact.phone, href: `tel:${contact.phone}`, ltr: true },
+  { icon: 'Github', label: 'GitHub', href: contact.github },
+  { icon: 'Linkedin', label: 'LinkedIn', href: contact.linkedin },
+];
 ---
 
 <section id="contact" data-station="6" class="section-padding relative">
@@ -25,29 +33,36 @@ const contact = t.contact.info;
       </div>
     </header>
 
-    <div class="max-w-6xl grid lg:grid-cols-5 gap-8">
-      <!-- Channels -->
-      <div class="lg:col-span-2 min-w-0 space-y-3">
-        {[
-          { icon: 'Mail', label: contact.email, href: `mailto:${contact.email}` },
-          { icon: 'Phone', label: contact.phone, href: `tel:${contact.phone}` },
-          { icon: 'MessageCircle', label: 'WhatsApp', href: contact.whatsapp },
-          { icon: 'Linkedin', label: 'LinkedIn', href: contact.linkedin },
-          { icon: 'Github', label: 'GitHub', href: contact.github },
-        ].map((c) => (
-          <a href={c.href} target={c.href.startsWith('mailto') || c.href.startsWith('tel') ? undefined : '_blank'} rel="noopener noreferrer"
-            class="glass-card reveal py-3.5! flex items-center gap-3.5 text-muted hover:text-fg transition-colors group">
-            <span class="w-9 h-9 rounded-lg border border-border-strong flex items-center justify-center bg-card-solid shrink-0 group-hover:border-primary transition-colors">
-              <Icon name={c.icon} size={17} class="text-primary" />
-            </span>
-            <span class="text-sm font-medium truncate" dir={c.href.startsWith('tel') ? 'ltr' : undefined}>{c.label}</span>
-            <Icon name="ArrowUpRight" size={14} class="ms-auto opacity-0 group-hover:opacity-100 transition-opacity text-primary" />
-          </a>
-        ))}
-        <p class="mono-note pt-3 ps-1">{t.contact.responseTime}</p>
+    <div class="max-w-6xl grid grid-cols-1 lg:grid-cols-5 gap-8">
+      <!-- Channels + reply clock -->
+      <div class="lg:col-span-2 min-w-0">
+        <div class="glass-card reveal py-4! flex items-center gap-4 mb-3" dir="ltr">
+          <span class="w-10 h-10 rounded-lg border border-border-strong flex items-center justify-center bg-card-solid shrink-0">
+            <Icon name="Timer" size={18} class="text-primary" />
+          </span>
+          <div class="min-w-0">
+            <div class="font-mono text-2xl font-semibold text-fg tracking-wider" id="reply-clock">24:00:00</div>
+            <div class="mono-note mt-0.5" dir={locale === 'ar' ? 'rtl' : 'ltr'}>{t.contact.clockLabel}</div>
+          </div>
+        </div>
+
+        <p class="mono-note py-2 ps-1">{t.contact.channelsLabel}</p>
+        <div class="space-y-3">
+          {channels.map((c) => (
+            <a href={c.href} target={c.href.startsWith('mailto') || c.href.startsWith('tel') ? undefined : '_blank'} rel="noopener noreferrer"
+              class="glass-card reveal py-3.5! flex items-center gap-3.5 text-muted hover:text-fg transition-colors group">
+              <span class="w-9 h-9 rounded-lg border border-border-strong flex items-center justify-center bg-card-solid shrink-0 group-hover:border-primary transition-colors">
+                <Icon name={c.icon} size={17} class="text-primary" />
+              </span>
+              <span class="text-sm font-medium truncate" dir={c.ltr ? 'ltr' : undefined}>{c.label}</span>
+              <Icon name="ArrowUpRight" size={14} class="ms-auto opacity-0 group-hover:opacity-100 transition-opacity text-primary" />
+            </a>
+          ))}
+        </div>
+        <p class="mono-note pt-4 ps-1">{t.contact.responseTime}</p>
       </div>
 
-      <!-- Form -->
+      <!-- Form — Web3Forms, honeypot + time-trap, no visible captcha -->
       <div class="lg:col-span-3 min-w-0">
         <div class="glass-card reveal">
           <h3 class="font-display text-xl font-semibold text-fg mb-6">{t.contact.form.title}</h3>
@@ -60,10 +75,8 @@ const contact = t.contact.info;
             data-sending={t.contact.form.sending}
             data-success={t.contact.form.success}
             data-error={t.contact.form.error}
-            data-captcha-error={t.contact.form.captcha}
           >
             <input type="hidden" name="access_key" value="a0e8105f-2846-436b-a137-7737e6e21c28" />
-            <input type="hidden" name="redirect" value="https://m3taz-ahmed.github.io" />
             <input type="hidden" name="subject" value="New pipeline inquiry — m3taz-ahmed.github.io" />
             <input type="hidden" name="from_name" value="Portfolio Contact" />
             <div class="sr-only" aria-hidden="true">
@@ -72,7 +85,7 @@ const contact = t.contact.info;
             </div>
             <input type="hidden" name="_ts" id="form-ts" value="" />
 
-            <div class="grid sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="name" class="mono-note block mb-1.5">{t.contact.form.name}</label>
                 <input
@@ -110,8 +123,6 @@ const contact = t.contact.info;
               ></textarea>
             </div>
 
-            <div class="h-captcha" data-captcha="true" data-theme="dark" data-size="compact" data-lang={locale}></div>
-
             <button type="submit" id="submit-btn" class="btn btn-primary w-full font-mono tracking-wide">
               <span>{t.contact.form.submit}</span>
               <Icon name="Send" size={15} />
@@ -131,4 +142,3 @@ const contact = t.contact.info;
     if (ts) ts.value = String(Date.now());
   })();
 </script>
-<script src="https://web3forms.com/client/script.js" async defer></script>

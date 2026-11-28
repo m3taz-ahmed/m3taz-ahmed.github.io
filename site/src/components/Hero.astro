@@ -5,19 +5,7 @@ import Icon from './Icon.astro';
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const t = getTranslations(locale);
 const isAr = locale === 'ar';
-
-// Console geometry: 5 stage nodes along a 256px spine (64px pitch).
-const stages = t.hero.console.stages;
-const artifacts = t.hero.console.artifacts;
-const NODE_X = isAr ? 274 : 26;
-const NODE_Y0 = 22;
-const PITCH = 64;
-const LABEL_X = isAr ? 248 : 52;
-const ART_X = isAr ? 248 : 52;
-const CONNECT_X = isAr ? LABEL_X + 8 : LABEL_X - 8;
-const TEXT_ANCHOR = isAr ? 'end' : 'start';
-const H = NODE_Y0 + PITCH * (stages.length - 1);
-const VB_H = H + 26;
+const consoleLabel = `${t.hero.console.header}: ${t.hero.console.stages.join(', ')}`;
 ---
 
 <section id="hero" data-station="0" class="relative min-h-screen flex items-center overflow-hidden pt-28 pb-16 bg-grid">
@@ -27,10 +15,10 @@ const VB_H = H + 26;
   <div class="absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-bg to-transparent pointer-events-none" aria-hidden="true"></div>
 
   <div class="container mx-auto px-6 relative z-10">
-    <div class="grid lg:grid-cols-12 gap-12 items-center">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
       <!-- Claim -->
-      <div class="lg:col-span-7 text-center lg:text-start">
+      <div class="lg:col-span-6 min-w-0 text-center lg:text-start">
         <span class="kicker mb-6">{t.hero.kicker}</span>
 
         <h1 class="font-display text-5xl sm:text-6xl md:text-7xl font-bold leading-[1.05] text-fg whitespace-pre-line">
@@ -65,34 +53,25 @@ const VB_H = H + 26;
         </dl>
       </div>
 
-      <!-- The console — the whole concept in one artifact -->
-      <div class="lg:col-span-5 flex justify-center lg:justify-end">
-        <div class="w-full max-w-sm space-y-4">
-          <div class="console reveal">
+      <!-- The console — compiles itself on load, no scroll required -->
+      <div class="lg:col-span-6 min-w-0 flex justify-center lg:justify-end">
+        <div class="w-full max-w-xl space-y-4">
+          <div class="console reveal" id="hero-console">
             <div class="console-head">
               <span>{t.hero.console.header}</span>
               <span class="console-live">LIVE</span>
             </div>
-            <svg viewBox={`0 0 300 ${VB_H}`} class="w-full relative" role="img" aria-label={`${t.hero.console.header}: ${stages.join(', ')}`}>
-              <!-- spine -->
-              <line x1={NODE_X} y1={NODE_Y0} x2={NODE_X} y2={H} stroke="var(--border-strong)" stroke-width="1" />
-              {stages.map((stage, i) => {
-                const y = NODE_Y0 + PITCH * i;
-                return (
-                  <g class={`console-node n${i + 1}`}>
-                    <line x1={NODE_X} y1={y} x2={CONNECT_X} y2={y} stroke="var(--border)" stroke-width="1" stroke-dasharray="2 4" />
-                    <circle class="halo" cx={NODE_X} cy={y} r="7" />
-                    <circle class="core" cx={NODE_X} cy={y} r="5" />
-                    <text class="console-stage-label" x={LABEL_X} y={y - 4} text-anchor={TEXT_ANCHOR}>{stage}</text>
-                    <text class="console-artifact" x={ART_X} y={y + 10} text-anchor={TEXT_ANCHOR} direction="ltr">{artifacts[i]}</text>
-                  </g>
-                );
-              })}
-              <!-- deploy packets -->
-              <circle class="packet-dot" cx={NODE_X} cy={NODE_Y0} r="3.5" />
-              <circle class="packet-dot p2" cx={NODE_X} cy={NODE_Y0} r="3" />
-            </svg>
+            <div id="hero-log" class="console-log" role="log" aria-label={consoleLabel}>
+              {t.hero.console.log.map((l) => (
+                <div class={`log-line log-${l.k}`} dir={l.l ? 'ltr' : 'auto'}>{l.t}</div>
+              ))}
+              <div class="log-line log-idle" dir="ltr"><span class="log-caret"></span></div>
+            </div>
             <div class="console-foot">
+              <span class="console-build">
+                <span class="build-bar" aria-hidden="true"><span id="hero-build-fill"></span></span>
+                <span class="shrink-0">{t.hero.console.buildLabel} <b id="hero-pct" class="text-primary font-medium">100%</b></span>
+              </span>
               {t.hero.console.telemetry.map((line) => <span>{line}</span>)}
             </div>
           </div>

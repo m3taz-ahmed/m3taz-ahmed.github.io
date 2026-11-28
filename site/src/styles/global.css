@@ -573,6 +573,255 @@ select option {
 }
 
 /* ---------------------------------------------------------------------------
+   Hero log — the console compiles itself on load (JS streams; static = done)
+   --------------------------------------------------------------------------- */
+.console-log {
+  position: relative;
+  overflow: hidden;
+  padding: 0.9rem 1rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.55;
+  scrollbar-width: thin;
+}
+
+.console-log .log-line {
+  padding: 0.12rem 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.console-log .log-line::before {
+  display: inline-block;
+  width: 1.1em;
+  margin-inline-end: 0.5em;
+  color: var(--muted);
+}
+
+.console-log .log-cmd { color: var(--fg); font-weight: 600; }
+.console-log .log-cmd::before { content: '$'; color: var(--primary); }
+.console-log .log-stage { color: var(--primary); font-weight: 600; letter-spacing: 0.08em; margin-top: 0.45rem; }
+.console-log .log-stage::before { content: '▸'; color: var(--primary); }
+.console-log .log-dim { color: var(--muted); }
+.console-log .log-dim::before { content: '·'; }
+.console-log .log-ok { color: var(--accent); }
+.console-log .log-ok::before { content: '✓'; color: var(--accent); }
+
+.console-log .log-idle { color: var(--fg); }
+.console-log .log-idle::before { content: '$'; color: var(--primary); }
+
+/* With JS + motion allowed, lines start hidden — app.js streams them in.
+   No-JS and reduced-motion users see the completed log immediately. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .console-log .log-line {
+    visibility: hidden;
+  }
+  .js .console-log .log-line.log-show {
+    visibility: visible;
+  }
+}
+
+.log-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-inline-start: 0.2em;
+  vertical-align: -0.15em;
+  background: var(--primary);
+  animation: blink-soft 1.1s steps(1) infinite;
+}
+
+.console-build {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.build-bar {
+  flex: 1;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.build-bar > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 55%, transparent);
+  transition: width 0.35s ease;
+}
+
+/* ---------------------------------------------------------------------------
+   Work shots — browser-chrome frame
+   --------------------------------------------------------------------------- */
+.shot-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.55rem 0.8rem;
+  background: var(--card-solid);
+  border-bottom: 1px solid var(--border);
+}
+
+.shot-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.shot-bar span {
+  margin-inline-start: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  padding: 0.15rem 0.6rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.live-badge {
+  position: absolute;
+  top: 2.6rem;
+  inset-inline-start: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--card-solid) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-radius: 9999px;
+  padding: 0.2rem 0.65rem;
+  backdrop-filter: blur(6px);
+}
+
+.live-badge::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: blink-soft 1.6s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------------------------
+   The circuit — pipeline trace that inks itself on first view
+   --------------------------------------------------------------------------- */
+.circuit-path {
+  stroke: var(--primary);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.9;
+}
+
+.circuit.is-live .circuit-path {
+  transition: stroke-dashoffset 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  stroke-dashoffset: 0;
+}
+
+.circuit-packet {
+  fill: var(--primary);
+  filter: drop-shadow(0 0 6px var(--primary));
+  offset-rotate: 0deg;
+  opacity: 0;
+}
+
+.circuit.is-live .circuit-packet {
+  animation: circuit-ride 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes circuit-ride {
+  0% { offset-distance: 0%; opacity: 1; }
+  92% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+.circuit-pad .pad-tap {
+  stroke: var(--border-strong);
+  stroke-dasharray: 2 3;
+}
+
+.circuit-pad .pad-box {
+  fill: var(--card-solid);
+  stroke: var(--border-strong);
+}
+
+.circuit-pad .pad-label {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.circuit-pad .pad-halo {
+  fill: none;
+  stroke: var(--primary);
+  opacity: 0;
+}
+
+.circuit-pad .pad-core {
+  fill: var(--card-solid);
+  stroke: var(--border-strong);
+}
+
+.circuit-pad {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.circuit.is-live .circuit-pad { opacity: 1; }
+.circuit.is-live .circuit-pad.p1 { transition-delay: 0.1s; }
+.circuit.is-live .circuit-pad.p2 { transition-delay: 0.5s; }
+.circuit.is-live .circuit-pad.p3 { transition-delay: 0.9s; }
+.circuit.is-live .circuit-pad.p4 { transition-delay: 1.3s; }
+.circuit.is-live .circuit-pad.p5 { transition-delay: 1.7s; }
+
+.circuit.is-live .circuit-pad .pad-core {
+  fill: var(--primary);
+  stroke: var(--primary);
+  transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+.circuit.is-live .circuit-pad.p1 .pad-core { transition-delay: 0.15s; }
+.circuit.is-live .circuit-pad.p2 .pad-core { transition-delay: 0.55s; }
+.circuit.is-live .circuit-pad.p3 .pad-core { transition-delay: 0.95s; }
+.circuit.is-live .circuit-pad.p4 .pad-core { transition-delay: 1.35s; }
+.circuit.is-live .circuit-pad.p5 .pad-core { transition-delay: 1.75s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .circuit-path { stroke-dasharray: none; stroke-dashoffset: 0; }
+  .circuit-packet { display: none; }
+  .circuit-pad { opacity: 1; }
+  .circuit-pad .pad-core { fill: var(--primary); stroke: var(--primary); }
+  .console-log { height: auto; max-height: 24rem; }
+}
+
+/* RTL — Arabic joins break under tracking; kill it on mono chips/kickers */
+[dir='rtl'] .kicker,
+[dir='rtl'] .station-chip,
+[dir='rtl'] .stage-name,
+[dir='rtl'] .rail-node-label {
+  letter-spacing: 0;
+}
+
+/* ---------------------------------------------------------------------------
    Pipeline stages
    --------------------------------------------------------------------------- */
 .stage {

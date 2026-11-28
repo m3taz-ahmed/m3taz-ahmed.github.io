@@ -60,6 +60,9 @@
     initStages();
     initSectionView();
     initRail();
+    initHeroLog();
+    initCircuit();
+    initReplyClock();
     initForm();
     if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
       initCursor();
@@ -348,6 +351,78 @@
     }
   }
 
+  /* ── Hero log — the console compiles itself on load ───────── */
+  function initHeroLog() {
+    const log = document.getElementById('hero-log');
+    if (!log) return;
+    const fill = document.getElementById('hero-build-fill');
+    const pct = document.getElementById('hero-pct');
+    const lines = Array.from(log.querySelectorAll('.log-line:not(.log-idle)'));
+    const idle = log.querySelector('.log-idle');
+
+    if (prefersReducedMotion || !lines.length) return;
+
+    if (fill) fill.style.width = '0%';
+    if (pct) pct.textContent = '0%';
+
+    const delay = 210;
+    lines.forEach((l, i) => {
+      window.setTimeout(() => {
+        l.classList.add('log-show');
+        const p = Math.round(((i + 1) / lines.length) * 100);
+        if (fill) fill.style.width = p + '%';
+        if (pct) pct.textContent = p + '%';
+        log.scrollTop = log.scrollHeight;
+      }, 500 + i * delay);
+    });
+    window.setTimeout(() => {
+      if (idle) idle.classList.add('log-show');
+      log.scrollTop = log.scrollHeight;
+    }, 500 + lines.length * delay + 250);
+  }
+
+  /* ── Circuit — the pipeline trace inks itself on first view ── */
+  function initCircuit() {
+    const circuits = document.querySelectorAll('.circuit');
+    if (!circuits.length) return;
+
+    if (prefersReducedMotion) {
+      circuits.forEach((c) => c.classList.add('is-live'));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-live');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+
+    circuits.forEach((c) => observer.observe(c));
+  }
+
+  /* ── Reply clock — 24h promise, ticking ────────────────────── */
+  function initReplyClock() {
+    const el = document.getElementById('reply-clock');
+    if (!el) return;
+
+    const end = Date.now() + 24 * 60 * 60 * 1000;
+    function tick() {
+      let s = Math.max(Math.floor((end - Date.now()) / 1000), 0);
+      const h = Math.floor(s / 3600);
+      s -= h * 3600;
+      const m = Math.floor(s / 60);
+      el.textContent =
+        String(h).padStart(2, '0') + ':' +
+        String(m).padStart(2, '0') + ':' +
+        String(s - m * 60).padStart(2, '0');
+    }
+    tick();
+    window.setInterval(tick, 1000);
+  }
+
   /* ── Cursor — dot + lagging ring (desktop, motion-safe) ──── */
   function initCursor() {
     const dot = document.createElement('div');
@@ -475,16 +550,6 @@
       }
       if (!form.checkValidity()) {
         form.reportValidity();
-        return;
-      }
-
-      const captcha = form.querySelector('textarea[name="h-captcha-response"]');
-      if (captcha && !captcha.value) {
-        if (status) {
-          status.textContent = form.dataset.captchaError || 'Please complete the verification first.';
-          status.classList.remove('hidden', 'text-primary');
-          status.classList.add('text-red-500');
-        }
         return;
       }
 

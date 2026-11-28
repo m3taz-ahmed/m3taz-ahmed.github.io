@@ -19,47 +19,60 @@ const t = getTranslations(locale);
     </header>
 
     <!-- Engagement model -->
-    <div class="max-w-6xl grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl">
       {t.contract.model.map((m) => (
         <div class="glass-card reveal">
-          <div class="w-10 h-10 rounded-lg border border-border-strong flex items-center justify-center mb-4 bg-card-solid">
-            <Icon name={m.icon} size={19} class="text-primary" />
-          </div>
-          <h3 class="font-display text-lg font-semibold text-fg mb-2">{m.title}</h3>
-          <p class="text-muted text-sm leading-relaxed">{m.desc}</p>
+          <span class="w-10 h-10 rounded-lg border border-border-strong flex items-center justify-center bg-card-solid mb-4">
+            <Icon name={m.icon} size={18} class="text-primary" />
+          </span>
+          <h3 class="font-display text-lg font-semibold text-fg">{m.title}</h3>
+          <p class="text-sm mt-2 leading-relaxed">{m.desc}</p>
         </div>
       ))}
     </div>
 
-    <div class="max-w-6xl grid lg:grid-cols-2 gap-10 items-start">
-      <!-- FAQ -->
-      <div>
-        <div class="mono-note mb-4 text-primary">{t.contract.faqLabel}</div>
-        <div class="space-y-3">
-          {t.contract.faq.map((f) => (
-            <details class="faq-item reveal">
-              <summary>{f.q}</summary>
-              <div class="faq-body">{f.a}</div>
-            </details>
-          ))}
-        </div>
+    <!-- FAQ -->
+    <div class="max-w-4xl mt-14">
+      <p class="mono-note mb-4 reveal">{t.contract.faqLabel}</p>
+      <div class="space-y-3">
+        {t.contract.faq.map((f) => (
+          <details class="faq-item reveal">
+            <summary>{f.q}</summary>
+            <div class="faq-body">{f.a}</div>
+          </details>
+        ))}
       </div>
+    </div>
 
-      <!-- Voices -->
-      <div>
-        <div class="mono-note mb-4 text-primary">{t.contract.voices.title.toUpperCase()}</div>
-        <div class="space-y-4">
-          {t.contract.voices.items.map((v) => (
-            <figure class="glass-card reveal relative">
-              <span class="absolute top-4 end-5 font-display text-5xl leading-none text-primary/15 select-none" aria-hidden="true">&rdquo;</span>
-              <blockquote class="text-sm text-muted leading-relaxed pe-8">{v.quote}</blockquote>
-              <figcaption class="mt-4 pt-3 border-t border-border">
-                <div class="text-fg font-semibold text-sm">{v.author}</div>
-                <div class="text-muted text-xs font-mono mt-0.5">{v.role}</div>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+    <!-- Verified in public — real badges, not ghost-written quotes -->
+    <div class="max-w-6xl mt-14">
+      <div class="mb-5 reveal">
+        <p class="mono-note text-primary">{t.contract.voices.title}</p>
+        <p class="text-sm text-muted mt-1.5">{t.contract.voices.note}</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {t.contract.voices.items.map((v) => (
+          <a
+            href={v.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-card reveal glass-card-interactive group flex flex-col"
+          >
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-display font-semibold text-fg text-sm">{v.platform}</span>
+              <Icon name="ArrowUpRight" size={14} class="text-muted group-hover:text-primary transition-colors shrink-0" />
+            </div>
+            <span class="font-mono text-[0.7rem] text-primary mb-3" dir="ltr">@{v.handle}</span>
+            <ul class="space-y-1.5">
+              {v.facts.map((fact) => (
+                <li class="flex items-start gap-2 text-xs text-muted leading-snug">
+                  <Icon name="BadgeCheck" size={13} class="text-accent shrink-0 mt-px" />
+                  <span>{fact}</span>
+                </li>
+              ))}
+            </ul>
+          </a>
+        ))}
       </div>
     </div>
   </div>

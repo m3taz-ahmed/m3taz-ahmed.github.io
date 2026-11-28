@@ -45,13 +45,33 @@ const en = {
       stages: ['DISCOVER', 'ARCHITECT', 'DESIGN', 'BUILD', 'SHIP'],
       artifacts: ['spec.md', 'schema.sql', 'ui.tsx', 'build.log', 'uptime'],
       telemetry: ['28,412 bookings served', '99.9% uptime', '7 products live'],
+      buildLabel: 'BUILD',
+      log: [
+        { k: 'cmd', t: 'm3taz run pipeline --product "your-idea"', l: true },
+        { k: 'stage', t: '01 · DISCOVER', l: true },
+        { k: 'dim', t: 'requirements mapped: 47 · edge cases: 12 · compliance first', l: true },
+        { k: 'ok', t: 'spec.md written — audit trail opened', l: true },
+        { k: 'stage', t: '02 · ARCHITECT', l: true },
+        { k: 'dim', t: 'schema.sql — 14 tables · RBAC default-deny · money flows on paper', l: true },
+        { k: 'ok', t: 'decisions cheap to change, changed now', l: true },
+        { k: 'stage', t: '03 · DESIGN', l: true },
+        { k: 'dim', t: 'ui.tsx — RTL-aware · WCAG AA · real data, not lorem', l: true },
+        { k: 'ok', t: 'zero user manuals required', l: true },
+        { k: 'stage', t: '04 · BUILD', l: true },
+        { k: 'dim', t: '7,600 tests · 0 regressions · aiZee-governed', l: true },
+        { k: 'ok', t: 'every generated line audited, hashed, chained', l: true },
+        { k: 'stage', t: '05 · SHIP', l: true },
+        { k: 'dim', t: 'ci/cd green · monitoring armed · backups on', l: true },
+        { k: 'ok', t: 'deploy: LIVE — 28,412 bookings · 99.9% uptime', l: true },
+      ],
     },
   },
   pipeline: {
-    kicker: '01 — THE PIPELINE',
+    kicker: '02 — THE PIPELINE',
     title: { prefix: 'Every project rides ', highlight: 'the same line.' },
     intro:
       "Most projects don't fail from bad code — they die in the gaps between people. The backend dev blames the designer, the designer blames the brief, and you're stuck translating. I removed the gaps: one engineer owns the entire ride.",
+    bookingsLabel: 'Bookings served',
     stages: [
       {
         num: '01',
@@ -96,11 +116,12 @@ const en = {
     ],
   },
   work: {
-    kicker: '02 — SHIPPED',
+    kicker: '01 — SHIPPED',
     title: { prefix: 'Proof, ', highlight: 'not promises.' },
     live: 'Live',
     caseStudy: 'Architecture brief',
     nda: 'Private — NDA',
+    note: 'Live screenshots — recaptured, not mocked.',
     scopeLabel: 'Owned end-to-end',
     flagships: [
       {
@@ -284,25 +305,32 @@ const en = {
       },
     ],
     voices: {
-      title: 'In their words',
+      title: 'Verified in public',
+      note: 'No ghost-written quotes — every badge links to a profile you can check yourself.',
       items: [
         {
-          quote:
-            'Moataz digitized our entire audit workflow at PPC. The RBAC framework and automated quarterly reports cut weeks of manual reconciliation — 100% data consistency across departments.',
-          author: 'Ahmed R.',
-          role: 'Audit Operations Lead, Petroleum Pipelines Company',
+          platform: 'Mostaql · مستقل',
+          handle: 'MotazKotp',
+          facts: ['Identity verified — ID, phone, email', 'Member since October 2015', 'Avg. response: 10 minutes'],
+          url: 'https://mostaql.com/u/MotazKotp',
         },
         {
-          quote:
-            'The multi-tenant architecture Moataz built for Gobook isolated tenant data flawlessly while keeping the admin dashboard intuitive for non-technical operators. Clean, scalable, audit-ready.',
-          author: 'Sarah M.',
-          role: 'Product Manager, SaaS Booking Platform',
+          platform: 'Khamsat · خمسات',
+          handle: 'motaz-kotp',
+          facts: ['Identity verified', 'Member since December 2015', 'Laravel fundamentals exam: 100%'],
+          url: 'https://khamsat.com/user/motaz-kotp',
         },
         {
-          quote:
-            'Gentoura needed AI-driven trip planning with real-time support. Moataz integrated LLM capabilities with version-controlled governance — the recommendations engine just works.',
-          author: 'Omar K.',
-          role: 'CTO, Travel Tech Startup',
+          platform: 'LinkedIn',
+          handle: 'in/m3taz-ahmed',
+          facts: ['780+ followers', 'Senior SWE & Systems Architect', 'Open recommendations'],
+          url: 'https://linkedin.com/in/m3taz-ahmed/',
+        },
+        {
+          platform: 'GitHub',
+          handle: 'm3taz-ahmed',
+          facts: ['16 public repos', '7 written architecture briefs', 'Shipping since 2006'],
+          url: 'https://github.com/m3taz-ahmed',
         },
       ],
     },
@@ -313,6 +341,8 @@ const en = {
     subtitle: 'One message is all it takes to start the pipeline.',
     expectations: ['Reply < 24h', 'Free discovery call', 'NDA on request', 'EN / العربية'],
     responseTime: 'Avg. reply < 24h · Cairo (UTC+2)',
+    clockLabel: 'Reply clock — every message answered inside',
+    channelsLabel: 'Or open a channel directly',
     info: {
       email: 'm3taz.ahmed@gmail.com',
       phone: '+201001495645',

@@ -8,9 +8,10 @@ const locale = (Astro.currentLocale ?? 'en') as Locale;
 const t = getTranslations(locale);
 
 const navItems = [
-  { href: '#pipeline', label: t.nav.process, num: '01' },
-  { href: '#work', label: t.nav.work, num: '02' },
+  { href: '#work', label: t.nav.work, num: '01' },
+  { href: '#pipeline', label: t.nav.process, num: '02' },
   { href: '#profile', label: t.nav.profile, num: '03' },
+  { href: '#engine', label: t.nav.engine, num: '04' },
   { href: '#contract', label: t.nav.contract, num: '05' },
   { href: '#contact', label: t.nav.contact, num: '06' },
 ];
