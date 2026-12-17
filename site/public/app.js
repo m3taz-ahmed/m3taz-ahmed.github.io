@@ -129,8 +129,16 @@
     const desktopQuery = window.matchMedia('(min-width: 1024px)');
     const openLabel = hamburger.dataset.openLabel || 'Open menu';
     const closeLabel = hamburger.dataset.closeLabel || 'Close menu';
+    const background = document.querySelectorAll('main, footer');
     let open = false;
     let closeTimer = null;
+
+    function menuFocusables() {
+      const selector = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      return Array.from(menu.querySelectorAll(selector)).filter(
+        (el) => !el.hasAttribute('hidden') && el.offsetParent !== null
+      );
+    }
 
     function setState(isOpen) {
       open = isOpen;
@@ -138,6 +146,10 @@
       hamburger.setAttribute('aria-expanded', String(open));
       hamburger.setAttribute('aria-label', open ? closeLabel : openLabel);
       menu.setAttribute('aria-hidden', String(!open));
+      background.forEach((el) => {
+        if (open) el.setAttribute('inert', '');
+        else el.removeAttribute('inert');
+      });
 
       if (open) {
         menu.hidden = false;
@@ -179,7 +191,27 @@
     hamburger.addEventListener('click', () => setState(!open));
     links.forEach((link) => link.addEventListener('click', () => open && setState(false)));
     document.addEventListener('keydown', (e) => {
-      if (open && e.key === 'Escape') setState(false);
+      if (!open) return;
+      if (e.key === 'Escape') {
+        setState(false);
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const items = menuFocusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (!items.includes(active) && active !== hamburger) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && active === hamburger) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        hamburger.focus();
+      }
     });
     const onDesktopChange = (e) => {
       if (e.matches && open) setState(false);
@@ -311,7 +343,7 @@
     function layout() {
       if (!holder) return;
       const max = maxScroll();
-      holder.innerHTML = '';
+      holder.replaceChildren();
       stations = sections.map((sec) => {
         const target = Math.min(Math.max(sec.offsetTop - window.innerHeight * 0.5, 0), max);
         const pos = target / max;
@@ -539,6 +571,7 @@
     const submitBtn = document.getElementById('submit-btn');
     const hp = document.getElementById('website');
     const ts = document.getElementById('form-ts');
+    if (ts) ts.value = String(Date.now());
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();

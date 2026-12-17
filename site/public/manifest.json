@@ -2,7 +2,9 @@
   "name": "Moataz Ahmed — Full-Cycle Product Engineer",
   "short_name": "M3TAZ",
   "description": "Ideas to production — discovery, architecture, design, build, deploy — one accountable senior engineer.",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#0b0f17",
   "theme_color": "#22d3ee",
@@ -16,9 +18,15 @@
       "purpose": "any"
     },
     {
-      "src": "/assets/moataz-ahmed-pic.jpg",
-      "sizes": "398x398",
-      "type": "image/jpeg",
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

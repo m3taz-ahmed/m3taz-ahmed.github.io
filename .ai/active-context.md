@@ -5,44 +5,42 @@ updated: 2026-12-17
 # Active Context — m3taz-ahmed.github.io
 
 ## Last Milestone
-**Responsive/RTL remediation + production rebuild.** The Pipeline design is intact, but mobile/RTL correctness, touch accessibility, contact-form fit, localization details, and service-worker activation were hardened.
+**Hardened deployment, security, PWA, fonts, CI + expanded tests.** Site now deploys `dist/` only via GitHub Actions; internal repo files are not served from the domain.
 
-## What Changed
-- **RTL overflow:** removed the Arabic horizontal-overflow path. The mobile menu is now a sibling of the backdrop-filtered header (fixed positioning is no longer trapped), uses direction-aware off-canvas transforms, `hidden` cleanup after transition, Escape close, link-click close, focus return, and localized open/close labels.
-- **Mobile menu access:** larger tap targets for burger, theme, language, nav/menu links, work links, and footer links. GitHub header icon is shown from `xl` up to avoid crowding small laptops.
-- **Hero:** Arabic SVG console geometry is correctly mirrored; Latin artifact filenames stay LTR. Hero proof stats switch to 2 columns in the `lg` range and back to 4 at `xl`, removing overlap at 1024px.
-- **Pipeline:** SVG artifact diagrams force `direction: ltr`, preventing English technical labels from flipping/clipping inside Arabic pages. Mobile stages no longer use a cramped two-column base grid.
-- **Contact:** grid children use `min-w-0`; spam protection is honeypot + 2s time-trap (no captcha widget); the honeypot uses non-overflowing `sr-only`; phone rendering is forced LTR in Arabic; all form status messages are localized via `data-*` attributes; the reply clock shows live Cairo local time (`Africa/Cairo`), not a countdown.
-- **Service worker:** now registered outside localhost and hardened to same-origin requests only; failed non-navigation assets return a real error instead of HTML fallback.
-- **Cursor:** custom cursor stays hidden until first mouse movement, preventing a false/visible artifact at the page origin.
+## What Changed (2026-12-17, second pass)
+- **Deployment:** switched GitHub Pages source to GitHub Actions workflow `.github/workflows/deploy.yml` (verify: `npm ci`, `npm test`, `npm run check`, `npm run build`; deploy: upload `dist/` artifact + `deploy-pages`). Removed root built files and `site/deploy.js`; `npm run build` runs `scripts/postbuild.js`.
+- **Postbuild validation:** rewrites relative paths, stamps `sw.js`, injects hashed `_astro` CSS + all self-hosted fonts into precache, validates CSP presence/hash match, rejects unexpected inline scripts, checks local links and anchors.
+- **Fonts:** self-hosted WOFF2 in `site/public/fonts/` (+ `fonts.css`, OFL) with preloads; Google Fonts links/preconnects removed; CSP `font-src 'self'`.
+- **CSP:** meta policy on Astro pages with `default-src 'self'`, `script-src 'self'` + SHA-256 hash of JSON-LD, `style-src 'self' 'unsafe-inline'` (inline style attrs), `img-src 'self' data:`, `font-src 'self'`, `connect-src`/`form-action` limited to self + `https://api.web3forms.com`, `object-src 'none'`, `base-uri 'self'`. Theme bootstrap moved to external `public/theme.js`; contact timestamp inline script moved into `app.js`. Standalone `hajez-privacy.html` and CV HTML also have CSP + referrer meta.
+- **PWA icons/OG:** real `icon-192.png` (192×192), `icon-512.png` (512×512, maskable), `apple-touch-icon.png` (180×180), `og-image.png` (1200×630); manifest updated; OG/Twitter dimensions/type/alt meta added; Person schema uses portrait photo.
+- **Assets:** removed unused ~3.9 MB PNGs (`businessbelarabi.png`, `raunautica.png`, `skybridge.png`, `aizee-logo.png`, `ishraqmed.png`).
+- **Accessibility:** mobile menu focus trap (Tab/Shift+Tab cycles hamburger + menu links) + `inert` on `main`/`footer`; `holder.replaceChildren()` instead of `innerHTML = ''`.
+- **404 polish:** Nav section links on non-home pages (404) point back to home anchors; anchors validated at build.
+- **Tests:** expanded `site/tests/static-regressions.test.mjs` to cover parity, work items, self-hosted fonts, CSP/no inline scripts, SW/postbuild, CI workflow, mobile menu focus trap, contact form localization, OG/icon dimensions, removed assets, and aiZee canonical stats.
+- **aiZee stats:** single source `site/src/data/aizee.json` consumed by EN/AR copy; CV HTML + README checked against it; version pins removed from README/context.
 
-## Verified 2026-11-25
-- `npm run deploy` succeeded; final root cache stamp `20261125211423`.
-- Static CDP audit against the generated repository root covered 12 combinations: 360, 390, 768, 1024, 1280, 1440 px widths × EN/AR.
-- Every combination: no horizontal overflow (`scrollWidth === clientWidth`), 0 overflow offenders, 0 browser console errors, 0 broken images.
-- Mobile menu passed open, visual hit-test/coverage, Escape close, and first-link close in EN and AR at 360/390/768.
-- Contact layout fits at every width; empty required fields remain invalid (JS validation via `checkValidity`).
-- Interaction tests passed on mobile EN/AR and desktop EN: theme toggle persists, back-to-top appears and returns to top, all nav anchors resolve, rail progress advances, and a mocked Web3Forms submit sends required fields, excludes honeypot/timestamp, shows localized success, and resets the form.
-- `git diff --check` clean; `node --check` clean for `site/public/app.js` and `site/public/sw.js`.
-- `npm test` passes 3/3 Node built-in regression tests covering EN/AR translation-key parity, same-origin service-worker behavior, and the mobile-menu contract.
+## Earlier Milestone
+**Copy refresh + 12 shipped projects + a11y/perf fixes.** SkyBridge QR access-gate module added; verified stack versions; new "More shipped work" grid (IAMS, Hajez, Wahaj, Qenaat, Hasa Tours v2, AppLane, OpenDM, Kashif, MUNDAS, 2hroshly, Trash Cleaner, RTL Works); CV HTML + selectable-text PDF regenerated; no-JS reveal fallback; counters render final values; RTL tracking reset + Arabic mono fallback; aurora/showcase ring fixes; Web3Forms wait message localization + success payload check; matchMedia fallback; 404 noindex/base; favicon MIME fix.
 
 ## Design System
 - **Signature:** a glowing deploy packet travels a fixed signal rail through 7 stations (`data-station` 0–6), activating each section as it passes.
-- **Tokens:** midnight `#0B0F17` base, signature cyan `--primary`, Space Grotesk display, Inter body, JetBrains Mono furniture, IBM Plex Sans Arabic for AR.
+- **Tokens:** midnight `#0B0F17` base, signature cyan `--primary`, Space Grotesk display, Inter body, JetBrains Mono furniture, IBM Plex Sans Arabic for AR. All self-hosted.
 - **Sections:** Hero (pipeline console) → Pipeline (5 stages w/ self-drawing SVG artifacts) → Work (4 flagship cards + archive index + "More shipped work" grid of 12 additional projects) → Profile (audit-log track record) → Engine (aiZee stats) → Contract (engagement model + FAQ + voices) → Contact.
 
 ## Stack
-- Astro `^7.4.9`, Tailwind CSS `4.3.2`, zero framework JS. Interactions are vanilla in `public/app.js` (~small single file), with reduced-motion and no-JS-safe fallbacks.
-- Deploy flow: `npm run deploy` builds, applies relative paths, stamps `sw.js`, cleans stale root `_astro/`, and copies generated output to repository root.
+- Astro `^7.4.9`, Tailwind CSS `4.3.2`, `@astrojs/check` + TypeScript for diagnostics, zero framework JS. Interactions are vanilla in `public/app.js`.
+- Deploy flow: push to `main` → GitHub Actions runs tests/check/build → uploads `dist/` → deploys Pages. Root built files are no longer tracked.
+- CI Node: 24 (local Node 24.22).
 
 ## Verified Facts (updated 2026-12-17)
-- aiZee: v6.21.0, 29 personas, 340+ skills, 75 workflows, 9,028 tests (README badge), 139 enforcement gates (GitHub description), 6★, pushed 2026-12-16, `github.com/m3taz-ahmed/aizee`.
+- aiZee: 29 personas, 340+ skills, 75 workflows, 9,000+ tests, 139 enforcement gates, 6★, `github.com/m3taz-ahmed/aizee` (no version pinned in copy/docs; canonical numbers in `site/src/data/aizee.json`).
 - GitHub profile: 20 public repos (3 forks), 7 case-study briefs.
 - Live links: facilitiesservices.sa/welcome (Laravel 12 / Filament 4 / Livewire 3 / MySQL 8.4 + gate/QR module), raunautica.com (Laravel 12 / Filament 5), businessbelarabi.com (Laravel 12 / Filament 4). `ishraqmed.net` dead — excluded.
 - Web3Forms access key remains client-visible by design; rotation is a user decision.
-- Contact form uses Web3Forms with honeypot + 2s time-trap only; no captcha widget is rendered in source (stale hCaptcha reference removed).
+- Contact form uses Web3Forms with honeypot + 2s time-trap only; no captcha widget is rendered.
 
 ## Open Items
-- User to review + commit/push (agent does not commit per policy).
+- Keep aiZee numbers in sync: edit `site/src/data/aizee.json`, then update CV HTML + README (tests fail if out of sync). Do not add version pins.
 - Consider dedicated case-study pages via Content Collections.
-- Consider whether section 04 (Engine) should join the primary nav; it is currently omitted intentionally to preserve desktop density.
+- Consider whether section 04 (Engine) should join the primary nav; it is currently omitted in favor of 5 links.
+- Optional future polish: CSP `style-src` hashes instead of `'unsafe-inline'` (inline style attrs in Hero/Pipeline), Trusted Types, and self-hosted license file for fonts (OFL).

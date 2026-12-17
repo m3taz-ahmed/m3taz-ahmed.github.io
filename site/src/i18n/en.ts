@@ -1,3 +1,5 @@
+import aizee from '../data/aizee.json';
+
 const en = {
   seo: {
     title: 'Moataz Ahmed — Full-Cycle Product Engineer',
@@ -5,7 +7,8 @@ const en = {
       'From idea to production with one accountable senior engineer — discovery, architecture, design, build, deploy. 15+ years, 28K+ bookings at 99.9% uptime.',
     author: 'Moataz Ahmed',
     url: 'https://m3taz-ahmed.github.io',
-    image: '/assets/moataz-ahmed-pic.jpg',
+    image: '/assets/og-image.png',
+    personImage: '/assets/moataz-ahmed-pic.jpg',
   },
   nav: {
     process: 'Pipeline',
@@ -58,7 +61,7 @@ const en = {
         { k: 'dim', t: 'ui.tsx — RTL-aware · WCAG AA · real data, not lorem', l: true },
         { k: 'ok', t: 'zero user manuals required', l: true },
         { k: 'stage', t: '04 · BUILD', l: true },
-        { k: 'dim', t: '9,000+ tests · 0 regressions · aiZee-governed', l: true },
+        { k: 'dim', t: `${aizee.tests} tests · 0 regressions · aiZee-governed`, l: true },
         { k: 'ok', t: 'every generated line audited, hashed, chained', l: true },
         { k: 'stage', t: '05 · SHIP', l: true },
         { k: 'dim', t: 'ci/cd green · monitoring armed · backups on', l: true },
@@ -161,9 +164,9 @@ const en = {
         code: 'AIZ-04',
         title: 'aiZee — Sovereign AI OS',
         headline: 'The engine that keeps my speed honest.',
-        desc: 'Open-source governance layer for AI-assisted engineering: 139 enforcement gates, 29 personas, 340+ skills, 75 workflows — policy, budget and hash-chained audit enforced on the action path.',
-        scope: 'Design + 9,000-test core, solo — MIT licensed',
-        metric: '9,000+ tests',
+        desc: `Open-source governance layer for AI-assisted engineering: ${aizee.gates} enforcement gates, ${aizee.personas} personas, ${aizee.skills} skills, ${aizee.workflows} workflows — policy, budget and hash-chained audit enforced on the action path.`,
+        scope: `Design + ${aizee.testCore} core, solo — MIT licensed`,
+        metric: `${aizee.tests} tests`,
         link: 'https://github.com/m3taz-ahmed/aizee',
         caseStudyLink: '',
         tags: ['Python', 'MCP server', 'Qdrant RAG', 'Governance'],
@@ -255,6 +258,7 @@ const en = {
   profile: {
     kicker: '03 — THE OPERATOR',
     title: { prefix: 'The person behind ', highlight: 'the pipeline.' },
+    photoAlt: 'Moataz Ahmed, Full-Cycle Product Engineer',
     intro:
       "I don't just write code — I own outcomes. 15+ years of turning chaotic business logic into systems that auditors sign off and users never think about.",
     body: "I started in 2009 building CMS platforms for small businesses. Today I architect systems that served 28,000+ bookings at peak — and I lead internal-audit digital transformation at one of Egypt's largest state-owned companies. That dual lens is the edge: I see what engineers miss and what auditors can't articulate. Every product I ship is audit-ready by design — RBAC, hash-chained integrity, zero-trust defaults. I built aiZee because I was tired of AI assistants producing code that 'works' while quietly violating OWASP and drifting from spec. Now it governs every line I ship — yours included.",
@@ -319,9 +323,9 @@ const en = {
     statsLabel: 'PUBLIC ON GITHUB',
     cta: 'aiZee on GitHub',
     stats: {
-      stars: '6 ★',
-      commits: '200+ commits',
-      tests: '9,000+ tests',
+      stars: `${aizee.stars} ★`,
+      commits: `${aizee.commits} commits`,
+      tests: `${aizee.tests} tests`,
     },
   },
   contract: {

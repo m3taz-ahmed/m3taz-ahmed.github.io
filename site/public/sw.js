@@ -4,18 +4,26 @@ const PRECACHE_ASSETS = [
   '/ar/',
   '/index.html',
   '/ar/index.html',
+  '/theme.js',
   '/app.js',
+  '/manifest.json',
+  '/fonts/fonts.css',
   '/assets/favicon.svg',
+  '/assets/icon-192.png',
+  '/assets/icon-512.png',
+  '/assets/apple-touch-icon.png',
+  '/assets/og-image.png',
   '/assets/moataz-ahmed-pic.jpg',
   '/assets/Moataz-Ahmed-CV.pdf',
-  '/manifest.json',
+  '/hajez-privacy.html',
+  // __BUILD_ASSETS__
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_ASSETS))
+      .then((cache) => Promise.allSettled(PRECACHE_ASSETS.map((asset) => cache.add(asset))))
       .catch(() => {})
   );
   self.skipWaiting();

@@ -17,6 +17,8 @@ const navItems = [
 ];
 
 const homeUrl = getRelativeLocaleUrl(locale, '/');
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/ar/';
+const sectionHref = (hash: string) => (isHome ? hash : `${homeUrl}${hash}`);
 ---
 
 <nav class="fixed top-0 inset-x-0 z-50 border-b border-border bg-bg/75 backdrop-blur-xl">
@@ -34,7 +36,7 @@ const homeUrl = getRelativeLocaleUrl(locale, '/');
         navItems.map((item) => (
           <li>
             <a
-              href={item.href}
+              href={sectionHref(item.href)}
               class="text-sm font-medium text-muted hover:text-fg transition-colors py-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
             >
               <span class="font-mono text-[0.65rem] text-primary/70 me-1">{item.num}</span>
@@ -60,7 +62,7 @@ const homeUrl = getRelativeLocaleUrl(locale, '/');
           <path d="M9 18c-4.51 2-5-2-7-2"/>
         </svg>
       </a>
-      <a href="#contact" class="btn btn-primary text-sm py-2 px-4 font-mono">
+      <a href={sectionHref('#contact')} class="btn btn-primary text-sm py-2 px-4 font-mono">
         {t.nav.cta}
       </a>
     </div>
@@ -97,7 +99,7 @@ const homeUrl = getRelativeLocaleUrl(locale, '/');
     {
       navItems.map((item) => (
         <li>
-          <a href={item.href} class="inline-flex items-center justify-center py-3 px-4 text-xl font-medium text-fg hover:text-primary transition-colors">
+          <a href={sectionHref(item.href)} class="inline-flex items-center justify-center py-3 px-4 text-xl font-medium text-fg hover:text-primary transition-colors">
             <span class="font-mono text-xs text-primary me-2">{item.num}</span>
             {item.label}
           </a>
@@ -105,7 +107,7 @@ const homeUrl = getRelativeLocaleUrl(locale, '/');
       ))
     }
     <li>
-      <a href="#contact" class="btn btn-primary mt-4 font-mono">
+      <a href={sectionHref('#contact')} class="btn btn-primary mt-4 font-mono">
         {t.nav.cta}
       </a>
     </li>
