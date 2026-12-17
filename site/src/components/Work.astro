@@ -38,7 +38,7 @@ const hostOf = (url: string) => {
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl">
       {t.work.flagships.map((p) => (
-        <article class="glass-card reveal p-0! overflow-hidden flex flex-col">
+        <article class="glass-card showcase-card reveal p-0! overflow-hidden flex flex-col">
           <a
             href={p.link}
             target="_blank"
@@ -114,6 +114,41 @@ const hostOf = (url: string) => {
             <span class="mono-note" dir="ltr">{item.meta}</span>
           </a>
         ))}
+      </div>
+    </div>
+
+    <!-- More shipped work -->
+    <div class="mt-14 max-w-6xl">
+      <header class="mb-6 reveal">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="station-chip">[ 01b / 06 ]</span>
+        </div>
+        <h3 class="font-display text-2xl md:text-3xl font-semibold text-fg">{t.work.more.title}</h3>
+        <p class="mt-1.5 text-sm text-muted">{t.work.more.desc}</p>
+      </header>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {t.work.more.items.map((item) => {
+          const url = 'url' in item ? item.url : '';
+          return (
+            <article class="glass-card reveal flex flex-col gap-2 p-5!">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <h4 class="font-display text-base font-semibold text-fg">{item.name}</h4>
+                <span class="mono-note" dir="ltr">{item.kind}</span>
+              </div>
+              <p class="text-sm leading-relaxed">{item.desc}</p>
+              {url && (
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs text-primary hover:text-fg transition-colors w-fit"
+                >
+                  {t.work.more.repoLabel} <Icon name="ArrowUpRight" size={13} />
+                </a>
+              )}
+            </article>
+          );
+        })}
       </div>
     </div>
   </div>

@@ -87,7 +87,14 @@
       });
     }, { threshold: 0.5 });
 
-    counters.forEach((counter) => observer.observe(counter));
+    counters.forEach((counter) => {
+      if (!prefersReducedMotion) {
+        const target = parseFloat(counter.dataset.target);
+        const suffix = counter.dataset.suffix || '';
+        counter.textContent = (Number.isInteger(target) ? '0' : (0).toFixed(1)) + suffix;
+      }
+      observer.observe(counter);
+    });
   }
 
   function animateCounter(el) {
@@ -174,9 +181,14 @@
     document.addEventListener('keydown', (e) => {
       if (open && e.key === 'Escape') setState(false);
     });
-    desktopQuery.addEventListener('change', (e) => {
+    const onDesktopChange = (e) => {
       if (e.matches && open) setState(false);
-    });
+    };
+    if (desktopQuery.addEventListener) {
+      desktopQuery.addEventListener('change', onDesktopChange);
+    } else if (desktopQuery.addListener) {
+      desktopQuery.addListener(onDesktopChange);
+    }
   }
 
   /* ── Back to top ─────────────────────────────────────────── */
@@ -403,21 +415,16 @@
     circuits.forEach((c) => observer.observe(c));
   }
 
-  /* ── Reply clock — 24h promise, ticking ────────────────────── */
+  /* ── Cairo local clock — honest availability signal ───────── */
   function initReplyClock() {
     const el = document.getElementById('reply-clock');
     if (!el) return;
 
-    const end = Date.now() + 24 * 60 * 60 * 1000;
+    const fmt = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
+    });
     function tick() {
-      let s = Math.max(Math.floor((end - Date.now()) / 1000), 0);
-      const h = Math.floor(s / 3600);
-      s -= h * 3600;
-      const m = Math.floor(s / 60);
-      el.textContent =
-        String(h).padStart(2, '0') + ':' +
-        String(m).padStart(2, '0') + ':' +
-        String(s - m * 60).padStart(2, '0');
+      el.textContent = fmt.format(new Date());
     }
     tick();
     window.setInterval(tick, 1000);
@@ -506,7 +513,7 @@
   function initParallax() {
     const hero = document.getElementById('hero');
     if (!hero) return;
-    const glows = hero.querySelectorAll('[aria-hidden="true"]');
+    const glows = hero.querySelectorAll(':scope > div[aria-hidden="true"]:not(.aurora)');
     if (!glows.length) return;
 
     let ticking = false;
@@ -541,7 +548,7 @@
         const elapsed = Date.now() - parseInt(ts.value || '0', 10);
         if (elapsed < 2000) {
           if (status) {
-            status.textContent = 'Please wait a moment before submitting.';
+            status.textContent = form.dataset.wait || 'Please wait a moment before submitting.';
             status.classList.remove('hidden', 'text-primary');
             status.classList.add('text-red-500');
           }
@@ -577,13 +584,11 @@
           headers: { 'Accept': 'application/json' },
         });
 
-        if (response.ok) {
+        const payload = await response.json().catch(() => null);
+        if (response.ok && (!payload || payload.success !== false)) {
           if (status) status.textContent = success;
           form.reset();
           if (ts) ts.value = String(Date.now());
-          if (typeof hcaptcha !== 'undefined') {
-            try { hcaptcha.reset(); } catch (_) {}
-          }
         } else {
           throw new Error('Submission failed');
         }

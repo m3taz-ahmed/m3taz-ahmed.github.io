@@ -37,17 +37,18 @@ const stats = [t.engine.stats.stars, t.engine.stats.commits, t.engine.stats.test
         </div>
 
         <!-- Stats panel -->
-        <div class="lg:col-span-2 border-t lg:border-t-0 lg:border-s border-border bg-bg-2/60 p-8 md:p-10 flex flex-col justify-center">
+        <div class="lg:col-span-2 border-t lg:border-t-0 lg:border-s border-border bg-bg-2/60 p-8 md:p-10 flex flex-col justify-center relative overflow-hidden">
+          <div class="aurora aurora-soft" aria-hidden="true"></div>
+          <div class="relative z-10 flex flex-col justify-center grow">
           <p class="mono-note mb-6">{t.engine.statsLabel}</p>
-          <dl class="space-y-6">
+          <div class="space-y-6">
             {stats.map((s) => (
-              <div>
-                <dd class="font-display text-4xl font-bold text-fg" dir="ltr">{s}</dd>
-              </div>
+              <p class="font-display text-4xl font-bold gradient-text" dir="ltr">{s}</p>
             ))}
-          </dl>
+          </div>
           <div class="mt-8 pt-6 border-t border-border">
             <p class="mono-note"><span class="text-accent">▲</span> github.com/m3taz-ahmed/aizee</p>
+          </div>
           </div>
         </div>
       </div>

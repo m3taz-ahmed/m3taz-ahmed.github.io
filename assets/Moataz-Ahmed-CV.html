@@ -51,7 +51,7 @@
 <p class="summary">
 Senior backend engineer with 15+ years designing, building, and operating production systems in
 <strong>PHP and Laravel</strong>, with supporting work in Node.js, GraphQL, and AI/LLM integration.
-Proven at scale: high-traffic ticketing platform processing <strong>28,000+ bookings at 99.9% uptime</strong>,
+Proven at scale: high-traffic ticketing platform with QR access gates, processing <strong>28,000+ bookings at 99.9% uptime</strong>,
 a <strong>multi-tenant SaaS</strong> booking engine, and an enterprise internal-audit platform architected
 solo end-to-end for a national energy company. Combines backend engineering depth with audit-grade rigor
 (RBAC, data integrity, audit trails), and a current focus on governed, agent-based AI development workflows.
@@ -59,7 +59,7 @@ solo end-to-end for a national energy company. Combines backend engineering dept
 
 <h2>Technical Skills</h2>
 <div class="skills">
-  <p><b>Backend &amp; APIs</b> PHP 8.x, Laravel (v10–13), Filament, Livewire, Blade, Node.js, REST APIs, GraphQL, microservices, real-time systems</p>
+  <p><b>Backend &amp; APIs</b> PHP 8.x, Laravel (v10–13), Filament, Livewire, Blade, Python, FastAPI, Go, C#/.NET, Node.js, REST APIs, GraphQL, microservices, real-time systems</p>
   <p><b>Data &amp; Performance</b> MySQL, PostgreSQL, Redis, schema design &amp; normalization, query tuning, data integrity</p>
   <p><b>Architecture</b> Multi-tenant SaaS, RBAC, SOLID, MVC, design patterns, queue workers &amp; scheduled jobs, payment gateway integration, audit-ready design</p>
   <p><b>Frontend (supporting)</b> Tailwind CSS, Alpine.js, JavaScript, RTL/LTR interfaces</p>
@@ -135,9 +135,12 @@ solo end-to-end for a national energy company. Combines backend engineering dept
 <div class="proj">
   <span class="projname">SkyBridge Ticketing Platform</span> <span class="projurl">— facilitiesservices.sa</span>
   <ul>
-    <li>High-traffic event ticketing system (Laravel, MySQL, Redis, REST APIs) processing
+    <li>High-traffic event ticketing system (Laravel 12, Filament 4, Livewire 3, MySQL 8.4) processing
       <strong>28,000+ bookings at 99.9% uptime</strong> during peak hours — secure payment gateways and
       real-time ticket availability.</li>
+    <li>Built the on-site access-gate module: real QR ticket images validated at Dahua turnstiles through a
+      real-time allow/deny API with one-scan-per-ticket idempotency, device bearer tokens, IP allowlist,
+      append-only audit of granted and denied entries, live dashboard and gate reports.</li>
   </ul>
 </div>
 
@@ -161,7 +164,8 @@ solo end-to-end for a national energy company. Combines backend engineering dept
   <span class="projname">aiZee — Sovereign AI OS</span> <span class="projurl">— github.com/m3taz-ahmed/aizee</span>
   <ul>
     <li>Version-controlled AI governance system (Python, MCP) enforcing policy, budget, and audit-trail
-      guardrails for agent-orchestrated development — 29 personas, 155+ skills, 80+ workflows, 7,600+ tests.</li>
+      guardrails for agent-orchestrated development — 139 enforcement gates, 29 personas, 340+ skills,
+      75 workflows, 9,000+ tests.</li>
   </ul>
 </div>
 
@@ -186,6 +190,73 @@ solo end-to-end for a national energy company. Combines backend engineering dept
   <ul>
     <li>Marina operations dashboard (Laravel, Filament, Redis) automating docking and inventory through
       real-time workflows.</li>
+  </ul>
+</div>
+
+<div class="proj">
+  <span class="projname">IAMS — Internal Audit Management System</span>
+  <ul>
+    <li>Python/FastAPI rebuild of PPC's internal-audit platform (PostgreSQL 16, SQLAlchemy 2.0, Alembic,
+      Redis/Celery, PyQt6 Arabic RTL desktop): 28 models, 6 roles, 7-state report workflow, PostgreSQL
+      row-level security, hash-chained immutable audit log and 79 test files.</li>
+  </ul>
+</div>
+
+<div class="proj">
+  <span class="projname">Qenaat — Booking &amp; Donations Platform</span>
+  <ul>
+    <li>Arabic-first Laravel 12 + Filament 4 platform: working-day hall booking calendar, one-off and recurring
+      donations with reminders, assistance requests, family tree, facilities management and an OTP customer
+      portal; OpenAPI 3.1 via Scramble.</li>
+  </ul>
+</div>
+
+<div class="proj">
+  <span class="projname">Hasa Tours v2 — Legacy Rebuild</span>
+  <ul>
+    <li>Rebuilt a travel agency site from Laravel 5.5 to Laravel 13 + Filament 5: 14,561 legacy ID and URL
+      mappings imported 1:1, original Blade design and URL structure preserved, session cart and checkout,
+      queued notifications, XSS-hardened forms and a documented cutover plan.</li>
+  </ul>
+</div>
+
+<div class="proj">
+  <span class="projname">Hajez — Privacy-first Ad &amp; Tracker Blocker</span>
+  <ul>
+    <li>Chromium (MV3) and Firefox browser extension with 110,600+ network rules, 505 scriptlet bundles, popup
+      protection, per-site allowlists, custom rules, local-only filtering and zero telemetry; bilingual AR/EN UI.</li>
+  </ul>
+</div>
+
+<div class="proj">
+  <span class="projname">Wahaj — Arabic-first Filament v5 Theme</span>
+  <ul>
+    <li>Commercial RTL-first admin theme: embedded Arabic fonts, precompiled CSS/JS, reversible install
+      migrations, wahaj:doctor diagnostics and automated CSS/contrast checks.</li>
+  </ul>
+</div>
+
+<div class="proj">
+  <span class="projname">AppLane — Per-App Network Routing</span> <span class="projurl">— github.com/m3taz-ahmed/AppLane</span>
+  <ul>
+    <li>Windows utility (C#, .NET 10, WPF, WinDivert) routing each application through a chosen network
+      interface with NAT state tracking and SQLite persistence; MIT licensed.</li>
+  </ul>
+</div>
+
+<div class="proj">
+  <span class="projname">Kashif — OBD/CAN Automotive Diagnostics</span>
+  <ul>
+    <li>Arabic RTL diagnostics app for Opel Vectra C (Z22SE/GMPT-E16) over ELM327 and ESP32: 430 tests green
+      under ruff, mypy strict and pip-audit, with a write-gatekeeper safety model for ECU commands.</li>
+  </ul>
+</div>
+
+<div class="proj">
+  <span class="projname">MUNDAS — Arabic Party Game</span>
+  <ul>
+    <li>Flutter pass-and-play party game (Riverpod 3, go_router, freezed) with a pure-Dart rules engine
+      (mundas_engine) gated at 90%+ test coverage; LAN multiplayer on the roadmap.</li>
   </ul>
 </div>
 

@@ -68,7 +68,7 @@
   --color-ring: var(--primary);
   --font-sans: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
   --font-display: 'Space Grotesk', 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'IBM Plex Sans Arabic', ui-monospace, monospace;
 }
 
 @utility text-balance {
@@ -211,7 +211,7 @@ select option {
 
 .mono-note {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--muted);
   letter-spacing: 0.06em;
 }
@@ -817,7 +817,10 @@ select option {
 [dir='rtl'] .kicker,
 [dir='rtl'] .station-chip,
 [dir='rtl'] .stage-name,
-[dir='rtl'] .rail-node-label {
+[dir='rtl'] .rail-node-label,
+[dir='rtl'] .mono-note,
+[dir='rtl'] .log-date,
+[dir='rtl'] [class*='tracking-'] {
   letter-spacing: 0;
 }
 
@@ -996,13 +999,13 @@ select option {
 /* ---------------------------------------------------------------------------
    Reveal animations + GSAP safety
    --------------------------------------------------------------------------- */
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.55s ease-out, transform 0.55s ease-out;
 }
 
-.reveal.active {
+.js .reveal.active {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1034,6 +1037,7 @@ select option {
     scroll-behavior: auto !important;
   }
 
+  .js .reveal,
   .reveal {
     opacity: 1;
     transform: none;
@@ -1113,4 +1117,86 @@ select option {
 
 .project-card-tilt {
   perspective: 1000px;
+}
+
+/* ---------------------------------------------------------------------------
+   Showcase layer — aurora hero, glowing project cards.
+   --------------------------------------------------------------------------- */
+.aurora {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(45% 45% at 22% 28%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 80% 62%, color-mix(in srgb, var(--secondary) 16%, transparent), transparent 70%),
+    radial-gradient(32% 32% at 56% 12%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
+  filter: blur(42px);
+  opacity: 0.55;
+  animation: aurora-drift 18s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+.aurora-soft {
+  inset: -30%;
+  filter: blur(48px);
+  opacity: 0.3;
+  animation-duration: 26s;
+}
+
+@keyframes aurora-drift {
+  0%   { transform: translate3d(-3%, -2%, 0) scale(1); }
+  50%  { transform: translate3d(3%, 2%, 0) scale(1.06); }
+  100% { transform: translate3d(-2%, 3%, 0) scale(1.02); }
+}
+
+.showcase-card {
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+}
+
+.showcase-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--angle, 0deg), var(--primary), var(--secondary), var(--accent), var(--primary));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.showcase-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 60px -24px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+.showcase-card:hover::before {
+  opacity: 1;
+  animation: spin-angle 4s linear infinite;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes spin-angle {
+  to { --angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora,
+  .showcase-card:hover::before {
+    animation: none;
+  }
+  .showcase-card { transition: none; }
+  .showcase-card:hover { transform: none; }
 }

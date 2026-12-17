@@ -1,4 +1,4 @@
-const CACHE_NAME = 'm3taz-portfolio-20261128210221';
+const CACHE_NAME = 'm3taz-portfolio-20261217002748';
 const PRECACHE_ASSETS = [
   '/',
   '/ar/',
